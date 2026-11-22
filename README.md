@@ -171,7 +171,63 @@ gösterir; model yüklenmesini veya OCR doğruluğunu doğrulamaz.
 `POST /read?backend=legacy`, önceki OCR-kutu birleştirme akışını karşılaştırma
 için korur; eski yanıt sözleşmesini kullanır ve yalnız okunabilenleri sayar.
 
-### Kırpımları dosyaya kaydetme
+### Hafif yanıt ve doğrudan dosya indirme
+
+`output` parametresiyle üç yanıt biçimi seçilebilir:
+
+| Seçenek | İçerik | Önerilen kullanım |
+| --- | --- | --- |
+| `output=metadata` | Metin, sayaçlar, koordinatlar, skorlar; görsel yok | Yalnız plaka bilgisi gereken entegrasyon |
+| `output=zip` | `sonuc.json` + her tespit için `plaka_001.png` vb. | Tüm kırpımları dosya olarak indirme |
+| `output=json` | JSON içinde Base64 PNG; mevcut varsayılan | Görseli doğrudan JSON'dan kullanan istemci |
+
+Metadata modunda PNG kodlaması ve Base64 dönüşümü atlanır. ZIP modu, zaten
+sıkıştırılmış PNG dosyalarını yeniden sıkıştırmadan bir arşive koyar.
+Arşiv **RAM'de hazırlanıp aynı HTTP yanıtında gönderilir**; sunucu diskinde sonuç
+dosyası, indirme bağlantısı veya kalıcı görsel deposu oluşturulmaz. RAM kullanımı
+istek ve yanıt boyutuna bağlıdır; sıfır bellek maliyeti anlamına gelmez.
+Multipart yüklemelerin framework tarafından geçici dosyaya alınabilmesi bundan ayrıdır.
+
+```bash
+# Yalnız metin ve koordinatlar
+curl --fail -sS 'http://localhost:8001/read?output=metadata' -F 'file=@araba.jpg'
+
+# Tüm sonuçları dosya olarak indir
+curl --fail -sS 'http://localhost:8001/read?output=zip' \
+  -F 'file=@araba.jpg' -o plakalar.zip
+unzip -o plakalar.zip -d plaka_sonuclari
+```
+
+ZIP içindeki `sonuc.json`, her tespitin PNG adını `image_file` alanında belirtir.
+Okunamayan tespitlerin PNG'leri de korunur. Hiç plaka yoksa ZIP yalnız boş sonuç
+listesini taşıyan `sonuc.json` içerir. ZIP yanıtı `application/zip`,
+`Content-Disposition: attachment` ve `Cache-Control: no-store` başlıklarıyla döner.
+Hatalar diğer modlardaki gibi JSON olarak döner; `curl --fail` hatalı yanıtı yakalar.
+Mevcut parametresiz istekler Base64 JSON döndürmeye devam eder.
+
+Docker üzerinde aynı `araba.jpg` ile, biçim başına 30 ısınmış sıralı HTTP isteği
+ölçüldü. Biçim sırası her turda sabit tohumla karıştırıldı; 3'er ısınma isteği ve
+istemci tarafı doğrulama/JSON çözümleme süresi hariç tutuldu:
+
+| Yanıt biçimi | Yanıt boyutu | Ortalama süre | p95 |
+| --- | ---: | ---: | ---: |
+| Base64 JSON | 21.791 bayt | 103,5 ms | 129,3 ms |
+| Metadata | 322 bayt | 102,9 ms | 170,8 ms |
+| ZIP + PNG | 16.678 bayt | 104,0 ms | 143,6 ms |
+
+ZIP yanıtı bu örnekte yaklaşık **%23 daha küçük**; metadata yaklaşık **%98,5 daha
+küçük**. Ortalama süreler birbirine yakındır; küçük kırpımlarda Base64'ü kaldırmak
+tek başına belirgin hızlanma sağlamadı. İnternet aktarımı, büyük/çoklu kırpımlar
+ve yük altında sonuç farklı olabilir. Bu küçük, tek-görsellik ölçümden genel
+hız garantisi çıkarılmaz; plaka tespiti ve OCR her modda çalışır.
+
+[Ham karşılaştırma](evaluation/output_formats.json) · Tekrar ölçüm:
+
+```bash
+.venv/bin/python scripts/benchmark_outputs.py --requests 30
+```
+
+### Base64 yanıtındaki kırpımları dosyaya kaydetme
 
 ```bash
 curl --fail -sS http://localhost:8001/read -F 'file=@araba.jpg' -o sonuc.json
@@ -276,13 +332,15 @@ matrix, ROC/AUC veya loss/epoch eğrisi üretilmedi.
 .venv/bin/python scripts/plot_evaluation.py --ablation
 ```
 
-Son doğrulamada **40 test geçti**. Kapsam: kutu dönüşümü/NMS, çoklu plaka,
+Son doğrulamada **45 test geçti**. Kapsam: kutu dönüşümü/NMS, çoklu plaka,
 okunamayan aday, padding, geçersiz yükleme ve metrik hesapları. `araba.jpg`
 gerçek HTTP isteğinde **35 WEB 001** olarak okundu. Docker Compose ile imaj
 derlendi ve konteyner `healthy` durumunda doğrulandı. Docker API'sine gönderilen
 tek araç, iki araçlı birleşik görsel ve boş görsel sırasıyla 1, 2 ve 0 tespit/okuma
 ile HTTP 200 döndürdü. Örnek yanıt `outputs/docker-response.json` dosyasındadır. Grafikler PNG/PDF/SVG,
-ölçümler ve örneklem listeleri JSON olarak saklanır.
+ölçümler ve örneklem listeleri JSON olarak saklanır. Yeni testler ZIP içindeki
+PNG'nin Base64 sürümüyle aynı olduğunu, metadata modunun PNG kodlamadığını ve
+çoklu/okunamayan/boş sonuçların dosya yanıtında korunduğunu doğrular.
 
 ## Proje düzeni
 

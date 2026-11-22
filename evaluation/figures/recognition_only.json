@@ -1,0 +1,1094 @@
+[
+  {
+    "file": "25-BB-098.png",
+    "expected": "25 BB 098",
+    "status": 200,
+    "predictions": [
+      "25 BB 098"
+    ],
+    "raw_text": [
+      ". 25 BB 098"
+    ]
+  },
+  {
+    "file": "01-EGG-86.png",
+    "expected": "01 EGG 86",
+    "status": 200,
+    "predictions": [
+      "01 EGG 86"
+    ],
+    "raw_text": [
+      " 01 EGG 86"
+    ]
+  },
+  {
+    "file": "01-BFN-92.png",
+    "expected": "01 BFN 92",
+    "status": 200,
+    "predictions": [
+      "01 BFN 92"
+    ],
+    "raw_text": [
+      "01 BFN 92"
+    ]
+  },
+  {
+    "file": "01-KH-711.png",
+    "expected": "01 KH 711",
+    "status": 200,
+    "predictions": [
+      "01 KH 711"
+    ],
+    "raw_text": [
+      " 01 KH 711"
+    ]
+  },
+  {
+    "file": "01-J-8384.png",
+    "expected": "01 J 8384",
+    "status": 200,
+    "predictions": [
+      "01 J 8384"
+    ],
+    "raw_text": [
+      " 01 J 8384 "
+    ]
+  },
+  {
+    "file": "01-II-214.png",
+    "expected": "01 II 214",
+    "status": 200,
+    "predictions": [
+      "01 II 214"
+    ],
+    "raw_text": [
+      " 01 II 214 "
+    ]
+  },
+  {
+    "file": "01-FCJ-13.png",
+    "expected": "01 FCJ 13",
+    "status": 200,
+    "predictions": [
+      "01 FCJ 13"
+    ],
+    "raw_text": [
+      "01 FCJ 13 "
+    ]
+  },
+  {
+    "file": "01-E-9311.png",
+    "expected": "01 E 9311",
+    "status": 200,
+    "predictions": [
+      "01 E 9311"
+    ],
+    "raw_text": [
+      "01 E 9311 "
+    ]
+  },
+  {
+    "file": "25-CMJ-26.png",
+    "expected": "25 CMJ 26",
+    "status": 200,
+    "predictions": [
+      "25 CMJ 26"
+    ],
+    "raw_text": [
+      "25 CMJ 26"
+    ]
+  },
+  {
+    "file": "24-VRE-03.png",
+    "expected": "24 VRE 03",
+    "status": 200,
+    "predictions": [
+      "24 VRE 03"
+    ],
+    "raw_text": [
+      " 24 VRE 03 "
+    ]
+  },
+  {
+    "file": "01-DT-963.png",
+    "expected": "01 DT 963",
+    "status": 200,
+    "predictions": [
+      "01 DT 963"
+    ],
+    "raw_text": [
+      "01 DT 963"
+    ]
+  },
+  {
+    "file": "24-ZMY-67.png",
+    "expected": "24 ZMY 67",
+    "status": 200,
+    "predictions": [
+      "24 ZMY 67"
+    ],
+    "raw_text": [
+      " 24 ZMY 67"
+    ]
+  },
+  {
+    "file": "01-R-1441.png",
+    "expected": "01 R 1441",
+    "status": 200,
+    "predictions": [
+      "01 R 1441"
+    ],
+    "raw_text": [
+      "01 R 1441 "
+    ]
+  },
+  {
+    "file": "01-BPO-90.png",
+    "expected": "01 BPO 90",
+    "status": 200,
+    "predictions": [
+      "01 BPO 90"
+    ],
+    "raw_text": [
+      ". 01 BPO 90"
+    ]
+  },
+  {
+    "file": "01-BOE-47.png",
+    "expected": "01 BOE 47",
+    "status": 200,
+    "predictions": [
+      "01 BOE 47"
+    ],
+    "raw_text": [
+      "01 BOE 47"
+    ]
+  },
+  {
+    "file": "01-E-0432.png",
+    "expected": "01 E 0432",
+    "status": 200,
+    "predictions": [
+      "01 E 0432"
+    ],
+    "raw_text": [
+      "01 E 0432"
+    ]
+  },
+  {
+    "file": "01-IDB-41.png",
+    "expected": "01 IDB 41",
+    "status": 200,
+    "predictions": [
+      "01 IDB 41"
+    ],
+    "raw_text": [
+      " 01 IDB 41 "
+    ]
+  },
+  {
+    "file": "01-IUD-56.png",
+    "expected": "01 IUD 56",
+    "status": 200,
+    "predictions": [
+      "01 IUD 56"
+    ],
+    "raw_text": [
+      " 01 IUD 56 "
+    ]
+  },
+  {
+    "file": "01-U-3544.png",
+    "expected": "01 U 3544",
+    "status": 200,
+    "predictions": [
+      "01 U 3544"
+    ],
+    "raw_text": [
+      " 01 U 3544"
+    ]
+  },
+  {
+    "file": "24-ZZP-62.png",
+    "expected": "24 ZZP 62",
+    "status": 200,
+    "predictions": [
+      "24 ZZP 62"
+    ],
+    "raw_text": [
+      "T 24 ZZP 62"
+    ]
+  },
+  {
+    "file": "01-BLM-42.png",
+    "expected": "01 BLM 42",
+    "status": 200,
+    "predictions": [
+      "01 BLM 42"
+    ],
+    "raw_text": [
+      " 01 BLM 42"
+    ]
+  },
+  {
+    "file": "24-YF-188.png",
+    "expected": "24 YF 188",
+    "status": 200,
+    "predictions": [
+      "24 YF 188"
+    ],
+    "raw_text": [
+      " 24 YF 188 "
+    ]
+  },
+  {
+    "file": "01-HNI-73.png",
+    "expected": "01 HNI 73",
+    "status": 200,
+    "predictions": [
+      "01 HNI 73"
+    ],
+    "raw_text": [
+      " 01 HNI 73 "
+    ]
+  },
+  {
+    "file": "25-E-0940.png",
+    "expected": "25 E 0940",
+    "status": 200,
+    "predictions": [
+      "25 E 0940"
+    ],
+    "raw_text": [
+      " 25 E 0940"
+    ]
+  },
+  {
+    "file": "25-BN-505.png",
+    "expected": "25 BN 505",
+    "status": 200,
+    "predictions": [
+      "25 BN 505"
+    ],
+    "raw_text": [
+      ". 25 BN 505"
+    ]
+  },
+  {
+    "file": "25-DGY-15.png",
+    "expected": "25 DGY 15",
+    "status": 200,
+    "predictions": [
+      "25 DGY 15"
+    ],
+    "raw_text": [
+      " 25 DGY 15"
+    ]
+  },
+  {
+    "file": "01-PTV-95.png",
+    "expected": "01 PTV 95",
+    "status": 200,
+    "predictions": [
+      "01 PTV 95"
+    ],
+    "raw_text": [
+      " 01 PTV 95 "
+    ]
+  },
+  {
+    "file": "01-IED-19.png",
+    "expected": "01 IED 19",
+    "status": 200,
+    "predictions": [
+      "01 IED 19"
+    ],
+    "raw_text": [
+      " 01 IED 19 "
+    ]
+  },
+  {
+    "file": "01-S-4701.png",
+    "expected": "01 S 4701",
+    "status": 200,
+    "predictions": [
+      "01 S 4701"
+    ],
+    "raw_text": [
+      " 01 S 4701 "
+    ]
+  },
+  {
+    "file": "24-ZFR-02.png",
+    "expected": "24 ZFR 02",
+    "status": 200,
+    "predictions": [
+      "24 ZFR 02"
+    ],
+    "raw_text": [
+      "T 24 ZFR 02"
+    ]
+  },
+  {
+    "file": "01-KKZ-42.png",
+    "expected": "01 KKZ 42",
+    "status": 200,
+    "predictions": [
+      "01 KKZ 42"
+    ],
+    "raw_text": [
+      " 01 KKZ 42"
+    ]
+  },
+  {
+    "file": "01-ATA-10.png",
+    "expected": "01 ATA 10",
+    "status": 200,
+    "predictions": [
+      "01 ATA 10"
+    ],
+    "raw_text": [
+      " 01 ATA 10 "
+    ]
+  },
+  {
+    "file": "01-G-7426.png",
+    "expected": "01 G 7426",
+    "status": 200,
+    "predictions": [
+      "01 G 7426"
+    ],
+    "raw_text": [
+      " 01 G 7426"
+    ]
+  },
+  {
+    "file": "25-DF-530.png",
+    "expected": "25 DF 530",
+    "status": 200,
+    "predictions": [
+      "25 DF 530"
+    ],
+    "raw_text": [
+      " 25 DF 530"
+    ]
+  },
+  {
+    "file": "01-R-1987.png",
+    "expected": "01 R 1987",
+    "status": 200,
+    "predictions": [
+      "01 R 1987"
+    ],
+    "raw_text": [
+      "01 R 1987"
+    ]
+  },
+  {
+    "file": "01-MZ-295.png",
+    "expected": "01 MZ 295",
+    "status": 200,
+    "predictions": [
+      "01 MZ 295"
+    ],
+    "raw_text": [
+      "01 MZ 295"
+    ]
+  },
+  {
+    "file": "01-G-1618.png",
+    "expected": "01 G 1618",
+    "status": 200,
+    "predictions": [
+      "01 G 1618"
+    ],
+    "raw_text": [
+      "01 G 1618"
+    ]
+  },
+  {
+    "file": "01-IA-225.png",
+    "expected": "01 IA 225",
+    "status": 200,
+    "predictions": [
+      "01 IA 225"
+    ],
+    "raw_text": [
+      "T 01 IA 225 "
+    ]
+  },
+  {
+    "file": "01-MSN-56.png",
+    "expected": "01 MSN 56",
+    "status": 200,
+    "predictions": [
+      "01 MSN 56"
+    ],
+    "raw_text": [
+      " 01 MSN 56"
+    ]
+  },
+  {
+    "file": "01-DYJ-28.png",
+    "expected": "01 DYJ 28",
+    "status": 200,
+    "predictions": [
+      "01 DYJ 28"
+    ],
+    "raw_text": [
+      " 01 DYJ 28 "
+    ]
+  },
+  {
+    "file": "01-O-9456.png",
+    "expected": "01 O 9456",
+    "status": 200,
+    "predictions": [],
+    "raw_text": [
+      " 01 0 9456"
+    ]
+  },
+  {
+    "file": "01-E-3318.png",
+    "expected": "01 E 3318",
+    "status": 200,
+    "predictions": [
+      "01 E 3318"
+    ],
+    "raw_text": [
+      "01 E 3318"
+    ]
+  },
+  {
+    "file": "01-NHH-06.png",
+    "expected": "01 NHH 06",
+    "status": 200,
+    "predictions": [
+      "01 NHH 06"
+    ],
+    "raw_text": [
+      " 01 NHH 06"
+    ]
+  },
+  {
+    "file": "01-N-1421.png",
+    "expected": "01 N 1421",
+    "status": 200,
+    "predictions": [
+      "01 N 1421"
+    ],
+    "raw_text": [
+      " 01 N 1421"
+    ]
+  },
+  {
+    "file": "25-A-4131.png",
+    "expected": "25 A 4131",
+    "status": 200,
+    "predictions": [
+      "25 A 4131"
+    ],
+    "raw_text": [
+      " 25 A 4131 "
+    ]
+  },
+  {
+    "file": "01-K-4953.png",
+    "expected": "01 K 4953",
+    "status": 200,
+    "predictions": [
+      "01 K 4953"
+    ],
+    "raw_text": [
+      " 01 K 4953"
+    ]
+  },
+  {
+    "file": "01-C-5759.png",
+    "expected": "01 C 5759",
+    "status": 200,
+    "predictions": [
+      "01 C 5759"
+    ],
+    "raw_text": [
+      "01 C 5759"
+    ]
+  },
+  {
+    "file": "01-SH-151.png",
+    "expected": "01 SH 151",
+    "status": 200,
+    "predictions": [
+      "01 SH 151"
+    ],
+    "raw_text": [
+      " 01 SH 151 "
+    ]
+  },
+  {
+    "file": "24-VCC-49.png",
+    "expected": "24 VCC 49",
+    "status": 200,
+    "predictions": [
+      "24 VCC 49"
+    ],
+    "raw_text": [
+      " 24 VCC 49"
+    ]
+  },
+  {
+    "file": "01-EZ-285.png",
+    "expected": "01 EZ 285",
+    "status": 200,
+    "predictions": [
+      "01 EZ 285"
+    ],
+    "raw_text": [
+      "01 EZ 285"
+    ]
+  },
+  {
+    "file": "01-O-8355.png",
+    "expected": "01 O 8355",
+    "status": 200,
+    "predictions": [],
+    "raw_text": [
+      " 01 0 8355"
+    ]
+  },
+  {
+    "file": "01-DG-482.png",
+    "expected": "01 DG 482",
+    "status": 200,
+    "predictions": [
+      "01 DG 482"
+    ],
+    "raw_text": [
+      " 01 DG 482"
+    ]
+  },
+  {
+    "file": "24-Y-3974.png",
+    "expected": "24 Y 3974",
+    "status": 200,
+    "predictions": [
+      "24 Y 3974"
+    ],
+    "raw_text": [
+      " 24 Y 3974 "
+    ]
+  },
+  {
+    "file": "01-L-4741.png",
+    "expected": "01 L 4741",
+    "status": 200,
+    "predictions": [
+      "01 L 4741"
+    ],
+    "raw_text": [
+      " 01 L 4741 "
+    ]
+  },
+  {
+    "file": "25-B-2763.png",
+    "expected": "25 B 2763",
+    "status": 200,
+    "predictions": [
+      "25 B 2763"
+    ],
+    "raw_text": [
+      " 25 B 2763"
+    ]
+  },
+  {
+    "file": "25-ALY-42.png",
+    "expected": "25 ALY 42",
+    "status": 200,
+    "predictions": [
+      "25 ALY 42"
+    ],
+    "raw_text": [
+      "T 25 ALY 42 "
+    ]
+  },
+  {
+    "file": "01-NK-328.png",
+    "expected": "01 NK 328",
+    "status": 200,
+    "predictions": [
+      "01 NK 328"
+    ],
+    "raw_text": [
+      " 01 NK 328"
+    ]
+  },
+  {
+    "file": "24-Z-2286.png",
+    "expected": "24 Z 2286",
+    "status": 200,
+    "predictions": [
+      "24 Z 2286"
+    ],
+    "raw_text": [
+      " 24 Z 2286"
+    ]
+  },
+  {
+    "file": "01-HDI-64.png",
+    "expected": "01 HDI 64",
+    "status": 200,
+    "predictions": [
+      "01 HDI 64"
+    ],
+    "raw_text": [
+      " 01 HDI 64 "
+    ]
+  },
+  {
+    "file": "25-DK-315.png",
+    "expected": "25 DK 315",
+    "status": 200,
+    "predictions": [
+      "25 DK 315"
+    ],
+    "raw_text": [
+      " 25 DK 315"
+    ]
+  },
+  {
+    "file": "01-D-2440.png",
+    "expected": "01 D 2440",
+    "status": 200,
+    "predictions": [
+      "01 D 2440"
+    ],
+    "raw_text": [
+      " 01 D 2440"
+    ]
+  },
+  {
+    "file": "01-C-7864.png",
+    "expected": "01 C 7864",
+    "status": 200,
+    "predictions": [
+      "01 C 7864"
+    ],
+    "raw_text": [
+      "01 C 7864"
+    ]
+  },
+  {
+    "file": "25-C-8229.png",
+    "expected": "25 C 8229",
+    "status": 200,
+    "predictions": [
+      "25 C 8229"
+    ],
+    "raw_text": [
+      " 25 C 8229"
+    ]
+  },
+  {
+    "file": "01-IOP-50.png",
+    "expected": "01 IOP 50",
+    "status": 200,
+    "predictions": [
+      "01 IOP 50"
+    ],
+    "raw_text": [
+      " 01 IOP 50 "
+    ]
+  },
+  {
+    "file": "01-L-1660.png",
+    "expected": "01 L 1660",
+    "status": 200,
+    "predictions": [
+      "01 L 1660"
+    ],
+    "raw_text": [
+      " 01 L 1660 "
+    ]
+  },
+  {
+    "file": "01-DG-778.png",
+    "expected": "01 DG 778",
+    "status": 200,
+    "predictions": [
+      "01 DG 778"
+    ],
+    "raw_text": [
+      " 01 DG 778"
+    ]
+  },
+  {
+    "file": "01-E-8024.png",
+    "expected": "01 E 8024",
+    "status": 200,
+    "predictions": [
+      "01 E 8024"
+    ],
+    "raw_text": [
+      "01 E 8024"
+    ]
+  },
+  {
+    "file": "01-S-8864.png",
+    "expected": "01 S 8864",
+    "status": 200,
+    "predictions": [
+      "01 S 8864"
+    ],
+    "raw_text": [
+      " 01 S 8864"
+    ]
+  },
+  {
+    "file": "25-B-8231.png",
+    "expected": "25 B 8231",
+    "status": 200,
+    "predictions": [
+      "25 B 8231"
+    ],
+    "raw_text": [
+      " 25 B 8231 "
+    ]
+  },
+  {
+    "file": "01-NOS-29.png",
+    "expected": "01 NOS 29",
+    "status": 200,
+    "predictions": [
+      "01 NOS 29"
+    ],
+    "raw_text": [
+      " 01 NOS 29"
+    ]
+  },
+  {
+    "file": "01-GCZ-48.png",
+    "expected": "01 GCZ 48",
+    "status": 200,
+    "predictions": [
+      "01 GCZ 48"
+    ],
+    "raw_text": [
+      " 01 GCZ 48"
+    ]
+  },
+  {
+    "file": "01-NYY-29.png",
+    "expected": "01 NYY 29",
+    "status": 200,
+    "predictions": [
+      "01 NYY 29"
+    ],
+    "raw_text": [
+      " 01 NYY 29 "
+    ]
+  },
+  {
+    "file": "01-NBY-52.png",
+    "expected": "01 NBY 52",
+    "status": 200,
+    "predictions": [
+      "01 NBY 52"
+    ],
+    "raw_text": [
+      " 01 NBY 52"
+    ]
+  },
+  {
+    "file": "01-I-6141.png",
+    "expected": "01 I 6141",
+    "status": 200,
+    "predictions": [],
+    "raw_text": [
+      " 01 1 6141 "
+    ]
+  },
+  {
+    "file": "25-CDP-64.png",
+    "expected": "25 CDP 64",
+    "status": 200,
+    "predictions": [
+      "25 CDP 64"
+    ],
+    "raw_text": [
+      " 25 CDP 64"
+    ]
+  },
+  {
+    "file": "01-K-8863.png",
+    "expected": "01 K 8863",
+    "status": 200,
+    "predictions": [
+      "01 K 8863"
+    ],
+    "raw_text": [
+      " 01 K 8863"
+    ]
+  },
+  {
+    "file": "25-DGZ-08.png",
+    "expected": "25 DGZ 08",
+    "status": 200,
+    "predictions": [
+      "25 DGZ 08"
+    ],
+    "raw_text": [
+      " 25 DGZ 08"
+    ]
+  },
+  {
+    "file": "25-CT-343.png",
+    "expected": "25 CT 343",
+    "status": 200,
+    "predictions": [
+      "25 CT 343"
+    ],
+    "raw_text": [
+      "25 CT 343"
+    ]
+  },
+  {
+    "file": "25-BL-672.png",
+    "expected": "25 BL 672",
+    "status": 200,
+    "predictions": [
+      "25 BL 672"
+    ],
+    "raw_text": [
+      " 25 BL 672 "
+    ]
+  },
+  {
+    "file": "01-D-7108.png",
+    "expected": "01 D 7108",
+    "status": 200,
+    "predictions": [
+      "01 D 7108"
+    ],
+    "raw_text": [
+      "01 D 7108"
+    ]
+  },
+  {
+    "file": "25-ACP-44.png",
+    "expected": "25 ACP 44",
+    "status": 200,
+    "predictions": [
+      "25 ACP 44"
+    ],
+    "raw_text": [
+      "25 ACP 44"
+    ]
+  },
+  {
+    "file": "25-B-7839.png",
+    "expected": "25 B 7839",
+    "status": 200,
+    "predictions": [
+      "25 B 7839"
+    ],
+    "raw_text": [
+      " 25 B 7839"
+    ]
+  },
+  {
+    "file": "01-GL-966.png",
+    "expected": "01 GL 966",
+    "status": 200,
+    "predictions": [
+      "01 GL 966"
+    ],
+    "raw_text": [
+      "01 GL 966"
+    ]
+  },
+  {
+    "file": "24-V-9991.png",
+    "expected": "24 V 9991",
+    "status": 200,
+    "predictions": [
+      "24 V 9991"
+    ],
+    "raw_text": [
+      " 24 V 9991 "
+    ]
+  },
+  {
+    "file": "01-GE-650.png",
+    "expected": "01 GE 650",
+    "status": 200,
+    "predictions": [
+      "01 GE 650"
+    ],
+    "raw_text": [
+      "01 GE 650"
+    ]
+  },
+  {
+    "file": "01-SIM-00.png",
+    "expected": "01 SIM 00",
+    "status": 200,
+    "predictions": [
+      "01 SIM 00"
+    ],
+    "raw_text": [
+      ". 01 SIM 00 "
+    ]
+  },
+  {
+    "file": "01-O-8618.png",
+    "expected": "01 O 8618",
+    "status": 200,
+    "predictions": [],
+    "raw_text": [
+      " 01 0 8618"
+    ]
+  },
+  {
+    "file": "01-KCF-83.png",
+    "expected": "01 KCF 83",
+    "status": 200,
+    "predictions": [
+      "01 KCF 83"
+    ],
+    "raw_text": [
+      "01 KCF 83"
+    ]
+  },
+  {
+    "file": "25-BB-970.png",
+    "expected": "25 BB 970",
+    "status": 200,
+    "predictions": [
+      "25 BB 970"
+    ],
+    "raw_text": [
+      ". 25 BB 970"
+    ]
+  },
+  {
+    "file": "25-D-2182.png",
+    "expected": "25 D 2182",
+    "status": 200,
+    "predictions": [
+      "25 D 2182"
+    ],
+    "raw_text": [
+      "25 D 2182"
+    ]
+  },
+  {
+    "file": "24-Y-9047.png",
+    "expected": "24 Y 9047",
+    "status": 200,
+    "predictions": [
+      "24 Y 9047"
+    ],
+    "raw_text": [
+      ". 24 Y 9047 "
+    ]
+  },
+  {
+    "file": "01-IE-547.png",
+    "expected": "01 IE 547",
+    "status": 200,
+    "predictions": [
+      "01 IE 547"
+    ],
+    "raw_text": [
+      "R 01 IE 547 "
+    ]
+  },
+  {
+    "file": "25-CVI-67.png",
+    "expected": "25 CVI 67",
+    "status": 200,
+    "predictions": [
+      "25 CVI 67"
+    ],
+    "raw_text": [
+      "T 25 CVI 67 "
+    ]
+  },
+  {
+    "file": "01-MD-199.png",
+    "expected": "01 MD 199",
+    "status": 200,
+    "predictions": [
+      "01 MD 199"
+    ],
+    "raw_text": [
+      "01 MD 199"
+    ]
+  },
+  {
+    "file": "01-CGK-76.png",
+    "expected": "01 CGK 76",
+    "status": 200,
+    "predictions": [
+      "01 CGK 76"
+    ],
+    "raw_text": [
+      " 01 CGK 76"
+    ]
+  },
+  {
+    "file": "01-IPT-01.png",
+    "expected": "01 IPT 01",
+    "status": 200,
+    "predictions": [
+      "01 IPT 01"
+    ],
+    "raw_text": [
+      " 01 IPT 01 "
+    ]
+  },
+  {
+    "file": "01-M-1554.png",
+    "expected": "01 M 1554",
+    "status": 200,
+    "predictions": [
+      "01 M 1554"
+    ],
+    "raw_text": [
+      "01 M 1554"
+    ]
+  },
+  {
+    "file": "01-P-2947.png",
+    "expected": "01 P 2947",
+    "status": 200,
+    "predictions": [
+      "01 P 2947"
+    ],
+    "raw_text": [
+      "01 P 2947"
+    ]
+  },
+  {
+    "file": "01-K-9855.png",
+    "expected": "01 K 9855",
+    "status": 200,
+    "predictions": [
+      "01 K 9855"
+    ],
+    "raw_text": [
+      " 01 K 9855"
+    ]
+  },
+  {
+    "file": "01-CVP-75.png",
+    "expected": "01 CVP 75",
+    "status": 200,
+    "predictions": [
+      "01 CVP 75"
+    ],
+    "raw_text": [
+      "01 CVP 75"
+    ]
+  }
+]

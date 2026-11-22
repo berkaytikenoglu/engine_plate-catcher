@@ -1,0 +1,822 @@
+{
+  "repository": "keremberke/license-plate-object-detection",
+  "config": "full",
+  "split": "test",
+  "total_rows": 882,
+  "seed": 7,
+  "samples": [
+    {
+      "row_idx": 38,
+      "file": "0038.jpg",
+      "ground_truth": [
+        [
+          249.0,
+          160.0,
+          334.0,
+          182.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "b82ecd000801a73de027554e34bfaaefe0a807c6d7adef273e80e3367b1927cb",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/38/image/image.jpg"
+    },
+    {
+      "row_idx": 47,
+      "file": "0047.jpg",
+      "ground_truth": [
+        [
+          185.0,
+          108.0,
+          227.0,
+          142.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "dcc3c3ec8450b55cd5876a13e8e70c11b1dda199b39eeac90b2866c992ec5621",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/47/image/image.jpg"
+    },
+    {
+      "row_idx": 49,
+      "file": "0049.jpg",
+      "ground_truth": [
+        [
+          317.0,
+          154.0,
+          388.0,
+          199.0
+        ]
+      ],
+      "width": 550,
+      "height": 350,
+      "sha256": "55f10bcc2ba208f87b463509c9c8e4b445a0fca0f7dd7627fcda849f707edd59",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/49/image/image.jpg"
+    },
+    {
+      "row_idx": 50,
+      "file": "0050.jpg",
+      "ground_truth": [
+        [
+          205.0,
+          142.0,
+          294.0,
+          223.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "133668655a764e86446b7462e7e0ef8f6f19f136116c7e306d22a1271aa5f89b",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/50/image/image.jpg"
+    },
+    {
+      "row_idx": 59,
+      "file": "0059.jpg",
+      "ground_truth": [
+        [
+          238.0,
+          194.0,
+          332.0,
+          226.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "6e725248c70277b5ca6672cd51aaa09c6f5e3214bae6013fb18906ddd35b1351",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/59/image/image.jpg"
+    },
+    {
+      "row_idx": 60,
+      "file": "0060.jpg",
+      "ground_truth": [
+        [
+          250.0,
+          144.0,
+          343.0,
+          239.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "651966d353d60e70331968935a6025cbd0715eee5769e6bf407d955118564e71",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/60/image/image.jpg"
+    },
+    {
+      "row_idx": 63,
+      "file": "0063.jpg",
+      "ground_truth": [
+        [
+          247.0,
+          220.0,
+          341.0,
+          244.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "f7b6bdd902459c6394915f8c5231b4e417149cef5ada770b16240e6f2c9d5d47",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/63/image/image.jpg"
+    },
+    {
+      "row_idx": 71,
+      "file": "0071.jpg",
+      "ground_truth": [
+        [
+          361.0,
+          616.0,
+          448.19974517822266,
+          647.2000007629395
+        ]
+      ],
+      "width": 1024,
+      "height": 768,
+      "sha256": "e5a99a4ac9c05d957c892c2e2bda0778cecac239f780d083b4563699dd89a1e8",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/71/image/image.jpg"
+    },
+    {
+      "row_idx": 74,
+      "file": "0074.jpg",
+      "ground_truth": [
+        [
+          162.0,
+          94.0,
+          233.0,
+          143.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "810d39fe297b53d2d9610388d1aa17e05915fb73315a43bf04c483fbb13f2a44",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/74/image/image.jpg"
+    },
+    {
+      "row_idx": 88,
+      "file": "0088.jpg",
+      "ground_truth": [
+        [
+          246.0,
+          107.0,
+          327.0,
+          187.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "03761fa5e39d086d3f6a76a9c8a7a7b2abb646c55df101ed1b730e2e001c43df",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/88/image/image.jpg"
+    },
+    {
+      "row_idx": 92,
+      "file": "0092.jpg",
+      "ground_truth": [
+        [
+          154.0,
+          46.0,
+          247.0,
+          121.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "48996dbf755fa6d59ce506905a964b54c8a9e95c46cf34d1b1ea52e59bd91da0",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/92/image/image.jpg"
+    },
+    {
+      "row_idx": 96,
+      "file": "0096.jpg",
+      "ground_truth": [
+        [
+          230.0,
+          412.0,
+          281.0,
+          434.0
+        ]
+      ],
+      "width": 1000,
+      "height": 665,
+      "sha256": "cc8c3a99cfc1a049603ffaf7c356e1589b951a1c465b0c290f20122a0232204f",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/96/image/image.jpg"
+    },
+    {
+      "row_idx": 120,
+      "file": "0120.jpg",
+      "ground_truth": [
+        [
+          293.0,
+          230.0,
+          369.0,
+          253.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "7ab0ae8412fd28cda4a1d606c5ca895ab975eea638b418a3796c42dd1dd750b8",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/120/image/image.jpg"
+    },
+    {
+      "row_idx": 126,
+      "file": "0126.jpg",
+      "ground_truth": [
+        [
+          165.0,
+          140.0,
+          205.0,
+          153.0
+        ]
+      ],
+      "width": 400,
+      "height": 279,
+      "sha256": "c46be06c759efeb20193e47fc99b1b6e0b77f9fa5f78da1e2c9142da1d7f9526",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/126/image/image.jpg"
+    },
+    {
+      "row_idx": 136,
+      "file": "0136.jpg",
+      "ground_truth": [
+        [
+          940.0,
+          601.0,
+          1023.1999969482422,
+          633.0002555847168
+        ]
+      ],
+      "width": 1024,
+      "height": 768,
+      "sha256": "a61353e7ad75f413676c513c4a78c57d6dbaaf8aed71b8a227183c344328f680",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/136/image/image.jpg"
+    },
+    {
+      "row_idx": 147,
+      "file": "0147.jpg",
+      "ground_truth": [
+        [
+          61.0,
+          1.0,
+          198.0,
+          27.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "3e156a1c047d0fe441dc97bc2b5192539dca78dd1b4b355dc6b7b7757333ff37",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/147/image/image.jpg"
+    },
+    {
+      "row_idx": 154,
+      "file": "0154.jpg",
+      "ground_truth": [
+        [
+          256.0,
+          243.0,
+          385.0,
+          334.0
+        ]
+      ],
+      "width": 600,
+      "height": 450,
+      "sha256": "092ede633ef5ecb64579320d6ee1527a6353deb1b1fc61092e46881ee3c1a2cf",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/154/image/image.jpg"
+    },
+    {
+      "row_idx": 219,
+      "file": "0219.jpg",
+      "ground_truth": [
+        [
+          85.0,
+          217.0,
+          145.0,
+          234.0
+        ],
+        [
+          312.0,
+          128.0,
+          357.0,
+          140.0
+        ]
+      ],
+      "width": 400,
+      "height": 267,
+      "sha256": "9dea47f8f57b49d8412db5e1edf61081311e8e5a59806acfbf2d17055e470ae6",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/219/image/image.jpg"
+    },
+    {
+      "row_idx": 226,
+      "file": "0226.jpg",
+      "ground_truth": [
+        [
+          263.0,
+          152.0,
+          305.0,
+          162.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "cab2f4ba0d4e0d3b36e4ae0c9ebdfd52b72dc87a5f23183ff1373c72ecc7bc68",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/226/image/image.jpg"
+    },
+    {
+      "row_idx": 228,
+      "file": "0228.jpg",
+      "ground_truth": [
+        [
+          262.0,
+          196.0,
+          364.0,
+          231.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "840e65a2e0ddedbc92a1e06ef62bdc6156c0aecff794797e0dbf60c78ed146cf",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/228/image/image.jpg"
+    },
+    {
+      "row_idx": 246,
+      "file": "0246.jpg",
+      "ground_truth": [
+        [
+          234.0,
+          242.0,
+          341.0,
+          281.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "a8c693355472ba71031bb0d676ea7d4136777ff68786b009f2bbf70de1c3fcad",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/246/image/image.jpg"
+    },
+    {
+      "row_idx": 296,
+      "file": "0296.jpg",
+      "ground_truth": [
+        [
+          167.0,
+          88.0,
+          259.0,
+          164.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "fd508608cf495f0e22fff78e1199e17576964563acc7332410cb2ce2a1732882",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/296/image/image.jpg"
+    },
+    {
+      "row_idx": 315,
+      "file": "0315.jpg",
+      "ground_truth": [
+        [
+          214.0,
+          66.0,
+          278.0,
+          119.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "93cd16b74b239ef828ca470b943e7c1e5dbe8a0b12d4520a8794c471db58c93c",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/315/image/image.jpg"
+    },
+    {
+      "row_idx": 331,
+      "file": "0331.jpg",
+      "ground_truth": [
+        [
+          406.0,
+          712.0,
+          492.4000015258789,
+          748.483943939209
+        ]
+      ],
+      "width": 1024,
+      "height": 898,
+      "sha256": "e46e5eeaa72e9b81bb6076e34e9ffd3615b67aa117bf9f749446111eb2e192e9",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/331/image/image.jpg"
+    },
+    {
+      "row_idx": 374,
+      "file": "0374.jpg",
+      "ground_truth": [
+        [
+          185.0,
+          145.0,
+          241.0,
+          157.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "404d554d137e55439e90fd487b3a89f94c6df9542a99207b0dc13246cd2feafb",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/374/image/image.jpg"
+    },
+    {
+      "row_idx": 404,
+      "file": "0404.jpg",
+      "ground_truth": [
+        [
+          164.0,
+          145.0,
+          280.0,
+          176.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "7ebef47803212a728affe6861f0ea8b174ac8ab6af1cd13fe7cbad5d6a02c7a5",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/404/image/image.jpg"
+    },
+    {
+      "row_idx": 406,
+      "file": "0406.jpg",
+      "ground_truth": [
+        [
+          136.0,
+          120.0,
+          229.0,
+          193.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "6a6715a62022776983422cd361f948cced65dc7025276942b2c4bd51d480e3c2",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/406/image/image.jpg"
+    },
+    {
+      "row_idx": 428,
+      "file": "0428.jpg",
+      "ground_truth": [
+        [
+          193.0,
+          81.0,
+          290.0,
+          115.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "31769ef9fe2b68c15ffeac8624ee4d8f3c708f62c1b36013f7cb4816c7c6943b",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/428/image/image.jpg"
+    },
+    {
+      "row_idx": 429,
+      "file": "0429.jpg",
+      "ground_truth": [
+        [
+          244.0,
+          73.0,
+          338.0,
+          162.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "ea6cbfb5b4dbfdd28ffd3117ae837a8e96ccd925cb26e69939a78f7ed62977be",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/429/image/image.jpg"
+    },
+    {
+      "row_idx": 434,
+      "file": "0434.jpg",
+      "ground_truth": [
+        [
+          125.0,
+          135.0,
+          238.0,
+          160.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "0ecac2d3c74cde95900a407e2aa7170e36b285ba192cdd12fc216b7eeb3e1bb4",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/434/image/image.jpg"
+    },
+    {
+      "row_idx": 444,
+      "file": "0444.jpg",
+      "ground_truth": [
+        [
+          301.0,
+          239.0,
+          360.0,
+          260.0
+        ]
+      ],
+      "width": 580,
+      "height": 396,
+      "sha256": "04ce6a42d6ee11e9be69b7f10cc62c63778c4c88d8afa81cbb13f75578c06613",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/444/image/image.jpg"
+    },
+    {
+      "row_idx": 519,
+      "file": "0519.jpg",
+      "ground_truth": [
+        [
+          42.0,
+          380.0,
+          72.71999931335449,
+          417.78447341918945
+        ],
+        [
+          653.0,
+          286.0,
+          671.5599994659424,
+          292.40437602996826
+        ]
+      ],
+      "width": 1024,
+      "height": 748,
+      "sha256": "da2ec0c13c299df9505793cc7d7e13152e2457832f817b46b99b36dbf836e7eb",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/519/image/image.jpg"
+    },
+    {
+      "row_idx": 548,
+      "file": "0548.jpg",
+      "ground_truth": [
+        [
+          251.0,
+          57.0,
+          326.0,
+          125.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "a4e838cc128611021cbdbe053580854a7f8ee7b9148dae62bcefdcf69e2d2e26",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/548/image/image.jpg"
+    },
+    {
+      "row_idx": 553,
+      "file": "0553.jpg",
+      "ground_truth": [
+        [
+          184.0,
+          118.0,
+          252.0,
+          163.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "047470f0903e9b2418e712e24e3a7261bdd923518b6ef0934a9b1d1e0b17e4cc",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/553/image/image.jpg"
+    },
+    {
+      "row_idx": 564,
+      "file": "0564.jpg",
+      "ground_truth": [
+        [
+          257.0,
+          201.0,
+          361.0,
+          231.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "cb6489a2c501eaee9fa45987ec2b725b7b94d9cc1fb85de8e1fde2103d3ac248",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/564/image/image.jpg"
+    },
+    {
+      "row_idx": 570,
+      "file": "0570.jpg",
+      "ground_truth": [
+        [
+          180.0,
+          196.0,
+          278.0,
+          254.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "8b979830dae9af0cbb1a7538d69cbe62eae8ecd938d4d5268ef4665fa128977e",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/570/image/image.jpg"
+    },
+    {
+      "row_idx": 573,
+      "file": "0573.jpg",
+      "ground_truth": [
+        [
+          173.0,
+          149.0,
+          217.0,
+          160.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "57045a446a0b6db66e88277d45504d15d5a809955b0cc235ea29c392d6b68713",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/573/image/image.jpg"
+    },
+    {
+      "row_idx": 579,
+      "file": "0579.jpg",
+      "ground_truth": [
+        [
+          168.0,
+          202.0,
+          261.0,
+          225.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "5128debcd6e0859938f24a1de5e3af65203d7a5b3dd2a125c9e5a98d4071cc5c",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/579/image/image.jpg"
+    },
+    {
+      "row_idx": 584,
+      "file": "0584.jpg",
+      "ground_truth": [
+        [
+          71.0,
+          431.0,
+          160.0,
+          456.0
+        ]
+      ],
+      "width": 865,
+      "height": 578,
+      "sha256": "2a1c513dc904c9d146a4db5eb7ad8aa2e7740a9e4b4c42a7024335958e06440f",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/584/image/image.jpg"
+    },
+    {
+      "row_idx": 590,
+      "file": "0590.jpg",
+      "ground_truth": [
+        [
+          124.0,
+          82.0,
+          240.0,
+          110.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "9040009ed5b544228843ad17529e7e55e0802fbdfdf361d83eec38e4205d2ad8",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/590/image/image.jpg"
+    },
+    {
+      "row_idx": 596,
+      "file": "0596.jpg",
+      "ground_truth": [
+        [
+          245.0,
+          257.0,
+          298.0,
+          270.0
+        ]
+      ],
+      "width": 600,
+      "height": 392,
+      "sha256": "5cc4d0f9566c7438d9b8c33a39f3230fa96cd711e1509af2494298f6c901742a",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/596/image/image.jpg"
+    },
+    {
+      "row_idx": 599,
+      "file": "0599.jpg",
+      "ground_truth": [
+        [
+          173.0,
+          144.0,
+          284.0,
+          176.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "88c198758f9d30b471f1af70f201046c86d725582c857348445afeb6f4d30650",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/599/image/image.jpg"
+    },
+    {
+      "row_idx": 642,
+      "file": "0642.jpg",
+      "ground_truth": [
+        [
+          308.0,
+          180.0,
+          349.0,
+          191.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "dc402c9ddff0c3b576daaedb0394b7687f66f2bc8e36cb4781ce182c833fc1a2",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/642/image/image.jpg"
+    },
+    {
+      "row_idx": 645,
+      "file": "0645.jpg",
+      "ground_truth": [
+        [
+          206.0,
+          103.0,
+          259.0,
+          115.0
+        ]
+      ],
+      "width": 400,
+      "height": 299,
+      "sha256": "88346f3eb8d3817b86ad4ee4edb949e1afc8e07b5568b39be78b6abcfac98da2",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/645/image/image.jpg"
+    },
+    {
+      "row_idx": 666,
+      "file": "0666.jpg",
+      "ground_truth": [
+        [
+          294.0,
+          199.0,
+          372.0,
+          223.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "0a022d53137bd4588ea409ff5ee48b2cf823efd1ed28f9da99515625867e1730",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/666/image/image.jpg"
+    },
+    {
+      "row_idx": 698,
+      "file": "0698.jpg",
+      "ground_truth": [
+        [
+          166.0,
+          179.0,
+          256.0,
+          199.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "02ba21d0fcc0edc80a8d6ec5439dcb11c1e616d05422691a8805db05a8e59208",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/698/image/image.jpg"
+    },
+    {
+      "row_idx": 835,
+      "file": "0835.jpg",
+      "ground_truth": [
+        [
+          168.0,
+          97.0,
+          267.0,
+          124.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "09782f685d8f119fb2dd037a71e12d3d83387a8745c9058d277accbf8b2dc3c0",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/835/image/image.jpg"
+    },
+    {
+      "row_idx": 840,
+      "file": "0840.jpg",
+      "ground_truth": [
+        [
+          71.0,
+          167.0,
+          174.0,
+          233.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "38cce891ef61a478a274e4c8a0c17ed63ac8d22172760a39333e36ead5c72e79",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/840/image/image.jpg"
+    },
+    {
+      "row_idx": 846,
+      "file": "0846.jpg",
+      "ground_truth": [
+        [
+          110.0,
+          174.0,
+          240.0,
+          196.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "e28c9ccb8de43e16541661926ef7cc9f069dfe9280a04ad70ac6c387448e61fa",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/846/image/image.jpg"
+    },
+    {
+      "row_idx": 879,
+      "file": "0879.jpg",
+      "ground_truth": [
+        [
+          118.0,
+          58.0,
+          252.0,
+          100.0
+        ]
+      ],
+      "width": 472,
+      "height": 303,
+      "sha256": "039822b12f5e38c4082e446997df313fb8e86e6e37cdfea66a563fd9d0835a79",
+      "cached_source": "https://datasets-server.huggingface.co/cached-assets/keremberke/license-plate-object-detection/--/a51194c739991abb50ac8afe14704aa99a66cf51/--/full/test/879/image/image.jpg"
+    }
+  ],
+  "scope": "Detection-only diagnostic. No plate transcripts. Training-set overlap is not ruled out; not an independent generalization benchmark."
+}

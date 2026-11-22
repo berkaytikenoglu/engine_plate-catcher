@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plaka"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26.4,<3", "opencv-python-headless>=4.11.0.86,<6", "rapidocr-onnxruntime", "onnxruntime>=1.17,<2", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "httpx>=0.27,<1"]
+build = ["build>=1"]
+analysis = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+plaka = "plaka.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,9 @@
+{
+  "repository": "morsetechlab/yolov11-license-plate-detection",
+  "revision": "251a30d7daedca065f56e04b0af04052c907c68f",
+  "filename": "license-plate-finetune-v1n.onnx",
+  "sha256": "693133a1db97a3ba1e90068986f80afb72c3fcddb681e57181a89a9a3dc351d6",
+  "license": "AGPL-3.0",
+  "bytes": 10481682,
+  "upstream_warning": "Training source has train/test contamination; published upstream metrics are not reliable independent validation."
+}

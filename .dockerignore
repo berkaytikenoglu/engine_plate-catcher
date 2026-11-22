@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.git/
+build/
+dist/
+*.egg-info/
+araba.jpg
+outputs/
+evaluation/

@@ -1,0 +1,60 @@
+{
+  "source_report_sha256": "fc3706b8e40897caf7019aff01412b3add90b6d24c53f2dbe498f6eaca89d3bb",
+  "dataset_revision": "1077177968c965a5b1176dbe24a08663baf00cde",
+  "scope": "Filename-labelled PNG crops only. Unlabelled JPGs excluded. Real/synthetic provenance and license not documented by dataset card. Not a full-scene detection or representative traffic benchmark.",
+  "experiments": {
+    "Current API": {
+      "n": 100,
+      "outcomes": {
+        "no_read": 95,
+        "exact": 3,
+        "wrong": 2
+      },
+      "operations": {
+        "deletion": 668,
+        "correct": 32
+      },
+      "accuracy": 0.03,
+      "cer": 0.9542857142857143,
+      "expected_characters": 700,
+      "wilson_95": [
+        0.010254524024038925,
+        0.0845193642905276
+      ]
+    },
+    "Recognition only\n(crop diagnostic)": {
+      "n": 100,
+      "outcomes": {
+        "exact": 96,
+        "no_read": 4
+      },
+      "operations": {
+        "correct": 672,
+        "deletion": 28
+      },
+      "accuracy": 0.96,
+      "cer": 0.04,
+      "expected_characters": 700,
+      "wilson_95": [
+        0.9016292856411208,
+        0.9843366960084523
+      ]
+    }
+  },
+  "latency_current_api_seconds": {
+    "p50": 0.41215,
+    "p95": 0.50427
+  },
+  "alignment": "Levenshtein; diagonal, deletion, insertion tie order; first prediction only for CER.",
+  "limitations": [
+    "No plate-negative images: binary confusion matrix, specificity, ROC/AUC unavailable.",
+    "No bounding-box labels: detection IoU/mAP unavailable.",
+    "No training logs or CNN evaluation: training curves unavailable.",
+    "Crop-only diagnostic uses the inspected evaluation set; requires fresh holdout validation.",
+    "Wilson intervals assume independent samples; synthetic/shared-generator dependence is unmodelled."
+  ],
+  "paired_changes": {
+    "improved": 93,
+    "regressed": 0
+  }
+}

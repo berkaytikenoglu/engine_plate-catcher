@@ -1,9 +1,0 @@
-numpy>=1.26.4,<3
-opencv-python-headless>=4.11.0.86,<6
-rapidocr-onnxruntime
-onnxruntime>=1.17,<2
-pytest>=7
-fastapi>=0.115,<1
-uvicorn>=0.30,<1
-python-multipart>=0.0.18,<1
-httpx>=0.27,<1

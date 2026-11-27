@@ -161,12 +161,12 @@ Tespit yoksa HTTP 200 ile:
 | HTTP | Durum |
 | --- | --- |
 | 400 | Boş veya çözülemeyen görsel |
-| 413 | 10 MiB sınırını aşan dosya |
+| 413 | 10 MiB veya 50 megapiksel sınırını aşan görsel |
 | 422 | Eksik dosya veya geçersiz parametre |
-| 503 | Model dosyası bulunamadı |
+| 503 | Model dosyası bulunamadı veya sunucu 30 sn içinde boşalmadı (`Retry-After: 5`) |
 
-`GET /health` → `{"status":"ok"}`. Bu kontrol HTTP servisinin ayakta olduğunu
-gösterir; model yüklenmesini veya OCR doğruluğunu doğrulamaz.
+`GET /health` → `{"status":"ok"}`. Detector modeli yüklenemiyorsa HTTP 503 döner;
+Docker sağlık kontrolü bu yüzden eksik modeli yakalar. OCR doğruluğunu doğrulamaz.
 
 `POST /read?backend=legacy`, önceki OCR-kutu birleştirme akışını karşılaştırma
 için korur; eski yanıt sözleşmesini kullanır ve yalnız okunabilenleri sayar.
@@ -243,6 +243,48 @@ for index, item in enumerate(result['plates'], 1):
     print(index, item['plate'], item['status'])
 PY
 ```
+
+## Phatsa motoru
+
+Servis, [Phatsa motor sözleşmesini](https://phatsa.com/engine-guide.md) aynı süreçte uygular;
+mevcut `/read`, web paneli, motor ve kuyruk değişmez. Motor kimliği ve model kartı
+[src/plaka/engine.json](src/plaka/engine.json) dosyasındadır; sürüm her model değişikliğinde artırılır.
+
+| Uç | Davranış |
+| --- | --- |
+| `GET /v1/info` | `name`, `tasks` (`plate.read`; JPEG/PNG/WEBP), `card` |
+| `POST /v1/tasks/plate.read` | Gövde ham görsel (en çok 15 MB) → `{"plates":[{"text","confidence","box","image"}]}` |
+
+`box` `[x, y, genişlik, yükseklik]`, `image` 10 px paddingli PNG data URL'dir. Yalnız okunabilen
+Türk plakaları döner; okunamayan adaylar listelenmez. Hatalar `{"error":{"message":"…"}}` biçimindedir;
+meşgulken 30 sn sonra `503` + `Retry-After: 5` döner (Phatsa 60 sn'de keser, 5 kez yeniden dener).
+
+```bash
+PHATSA_ENGINE_KEY='uzun-rastgele-anahtar' docker compose up --build -d
+curl -sS http://localhost:8001/v1/info -H "Authorization: Bearer uzun-rastgele-anahtar"
+curl -sS http://localhost:8001/v1/tasks/plate.read -H "Authorization: Bearer uzun-rastgele-anahtar" \
+  -H 'Content-Type: image/jpeg' --data-binary @araba.jpg
+```
+
+`PHATSA_ENGINE_KEY` boşsa `/v1/*` herkese açıktır (Phatsa örneğiyle aynı); dışarı açmadan önce ayarlayın.
+Panelde: **Ayarlar → Motorlar → Kendi motorumu ekle** → herkese açık adres + anahtar. Phatsa Cloud iç ağ
+adreslerine bağlanmaz.
+
+**Doğrulama ZIP'i:** Eğitimde kullanılmamış en az 10 fotoğrafı `deneme/` klasörüne koyun ve yanına
+`labels.json` yazın (`{"foto1.jpg": ["34 ABC 123"], "bos.jpg": []}`). Komut etiketleri denetler, motoru
+aynı fotoğraflarda yerelde puanlar ve `phatsa-test.zip` üretir:
+
+```bash
+.venv/bin/python scripts/phatsa_test_zip.py
+```
+
+Bu motorda eğitim yapılmadığı için `train_hashes.txt` yoktur. Model kartı yalnız gerçekten ölçülen
+tespit ve sentetik kırpım metriklerini taşır; uçtan uca doğruluğu Phatsa kendi testiyle ölçer.
+
+**Mağaza:** Phatsa'da motor yayınlama "hazırlanıyor" durumundadır. npm'deki `phatsa` CLI 0.4.0 yalnız
+eklenti komutlarını içerir; `phatsa engine check/test/publish` ve `engine.json` paket şeması henüz
+yayımlanmadı. Şema çıktığında `engine.json` ona göre tamamlanmalıdır. Detector ağırlıkları
+**AGPL-3.0** lisanslıdır; herkese açık hizmet olarak sunmak bu lisansın koşullarına tabidir.
 
 ## Yanıt süresi / response time
 
@@ -332,7 +374,7 @@ matrix, ROC/AUC veya loss/epoch eğrisi üretilmedi.
 .venv/bin/python scripts/plot_evaluation.py --ablation
 ```
 
-Son doğrulamada **45 test geçti**. Kapsam: kutu dönüşümü/NMS, çoklu plaka,
+Son doğrulamada **55 test geçti**. GitHub Actions her push'ta testleri ve `plaka selfcheck` komutunu çalıştırır. Kapsam: kutu dönüşümü/NMS, çoklu plaka,
 okunamayan aday, padding, geçersiz yükleme ve metrik hesapları. `araba.jpg`
 gerçek HTTP isteğinde **35 WEB 001** olarak okundu. Docker Compose ile imaj
 derlendi ve konteyner `healthy` durumunda doğrulandı. Docker API'sine gönderilen
@@ -365,8 +407,8 @@ Model ağırlıkları, test girdileri ve değerlendirme kanıtları korunur.
 - Yalnız Türk plaka biçimi doğrulanır; detector aday kaçırabilir veya yanlış aday üretebilir.
 - Gece, bulanık, eğik ve uzak çekimlerde bağımsız saha doğruluğu ölçülmedi.
 - Perspektif düzeltme, yeni CNN eğitimi ve video/kamera için yeni YOLO hattı uygulanmadı.
-- Deneysel MLP tabanlı CLI, yeni HTTP hattıyla aynı yetenekleri sunmaz.
-- Dosya boyutu sınırı vardır; ayrıca piksel sınırı ve yük/kuyruk politikası geliştirilmelidir.
+- `plaka read FOTO` API ile aynı YOLO hattını kullanır; diğer CLI komutları (train/image/video/camera) deneysel MLP modelidir.
+- 10 MiB / 50 MP sınırı ve 30 sn kuyruk beklemesi vardır; eşzamanlı yük testi yapılmadı.
 
 Sonraki hedef: araç/çekim bazında ayrılmış, bbox + doğru metin içeren gerçek bir
 test kümesinde uçtan uca ölçüm. CNN + BiLSTM + CTC adayı ancak aynı bağımsız test

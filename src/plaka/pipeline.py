@@ -5,11 +5,15 @@ from .detector import DEFAULT_MODEL, get_detector
 from .ocr import _engine, parse_plate
 
 
+def detector():
+    return get_detector(os.environ.get('PLAKA_DETECTOR_MODEL', str(DEFAULT_MODEL)))
+
+
 def read_detected_plates(image, padding=10):
-    detector = get_detector(os.environ.get('PLAKA_DETECTOR_MODEL', str(DEFAULT_MODEL)))
+    model = detector()
     height, width = image.shape[:2]
     found = []
-    for detection in detector.detect(image):
+    for detection in model.detect(image):
         x1, y1, x2, y2 = detection['bbox']
         # Recognition sees the detected plate; the response crop adds padding separately.
         result, _ = _engine()(image[y1:y2, x1:x2], use_det=False, use_cls=False)

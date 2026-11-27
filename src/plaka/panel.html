@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaka Okuyucu</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #d0d5dd;
+          --accent: #2563eb; --ok: #15803d; --bad: #b42318; --warn: #b54708; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111418; --card: #1b1f26; --text: #e6e8eb; --muted: #98a2b3; --line: #344054;
+            --accent: #60a5fa; --ok: #4ade80; --bad: #f87171; --warn: #fbbf24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  p.lead { margin: 0 0 24px; color: var(--muted); }
+  #drop { display: block; border: 2px dashed var(--line); border-radius: 14px; background: var(--card);
+          padding: 48px 16px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+  #drop:hover, #drop.over, #drop:focus-within { border-color: var(--accent); }
+  #drop.over { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+  #drop strong { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+  #drop span { color: var(--muted); font-size: .9rem; }
+  #drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #results { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .name { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+  .summary { font-weight: 600; white-space: nowrap; }
+  .plates { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .plate { display: flex; flex-direction: column; gap: 6px; }
+  .plate img { max-width: 260px; max-height: 90px; border-radius: 6px; border: 1px solid var(--line); }
+  .text { font: 700 1.35rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: .04em; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); } .muted { color: var(--muted); }
+  .note { margin-top: 24px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Plaka Okuyucu</h1>
+  <p class="lead">Araç fotoğrafını aşağıya sürükleyin; plakayı bulup okumaya çalışır.</p>
+
+  <label id="drop">
+    <input id="file" type="file" accept="image/*" multiple>
+    <strong>Fotoğrafları buraya bırakın</strong>
+    <span>veya tıklayıp seçin · JPG, PNG, WEBP · en fazla 10 MB</span>
+  </label>
+
+  <ul id="results" aria-live="polite"></ul>
+
+  <p class="note">Fotoğraflar kaydedilmez. Yalnız Türk plaka biçimi tanınır; sonuçları gözle kontrol edin.</p>
+</main>
+
+<script>
+const MAX_BYTES = 10 * 1024 * 1024;
+const drop = document.getElementById('drop');
+const input = document.getElementById('file');
+const results = document.getElementById('results');
+const ERRORS = {
+  400: 'Bu dosya bir görsel olarak açılamadı.',
+  413: 'Görsel çok büyük (en fazla 10 MB / 50 megapiksel).',
+  422: 'Dosya gönderilemedi.',
+  503: 'Sunucu şu an meşgul ya da model yüklü değil, biraz sonra tekrar deneyin.',
+};
+let queue = Promise.resolve();
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function addFiles(files) {
+  for (const file of files) {
+    const card = el('li', 'card');
+    const head = el('div', 'head');
+    const summary = el('span', 'summary muted', 'Sırada…');
+    head.append(el('span', 'name', file.name), summary);
+    card.append(head);
+    results.prepend(card);
+    // One request at a time, matching the server's single OCR queue.
+    queue = queue.then(() => readFile(file, card, summary));
+  }
+}
+
+async function readFile(file, card, summary) {
+  if (!file.type.startsWith('image/')) return fail(summary, 'Görsel dosyası değil.');
+  if (file.size > MAX_BYTES) return fail(summary, ERRORS[413]);
+  summary.textContent = 'Okunuyor…';
+  const body = new FormData();
+  body.append('file', file);
+  let response, data;
+  try {
+    response = await fetch('/read', { method: 'POST', body });
+    data = await response.json();
+  } catch {
+    return fail(summary, 'Sunucuya ulaşılamadı.');
+  }
+  if (!response.ok) return fail(summary, ERRORS[response.status] || `Hata (${response.status}).`);
+  show(data, card, summary);
+}
+
+function fail(summary, message) {
+  summary.className = 'summary bad';
+  summary.textContent = message;
+}
+
+function show(data, card, summary) {
+  if (!data.count) {
+    summary.className = 'summary warn';
+    summary.textContent = 'Plaka bulunamadı';
+    return;
+  }
+  summary.className = data.recognized_count ? 'summary ok' : 'summary warn';
+  summary.textContent = data.recognized_count
+    ? `${data.recognized_count} plaka okundu`
+    : 'Plaka bulundu ama okunamadı';
+  const list = el('div', 'plates');
+  for (const item of data.plates) {
+    const box = el('div', 'plate');
+    const image = el('img');
+    image.src = item.image;
+    image.alt = item.plate ? `Plaka: ${item.plate}` : 'Okunamayan plaka';
+    box.append(image, item.plate
+      ? el('span', 'text ok', item.plate)
+      : el('span', 'muted', 'Okunamadı'));
+    list.append(box);
+  }
+  card.append(list);
+}
+
+input.addEventListener('change', () => { addFiles(input.files); input.value = ''; });
+['dragenter', 'dragover'].forEach(type => drop.addEventListener(type, event => {
+  event.preventDefault(); drop.classList.add('over');
+}));
+['dragleave', 'drop'].forEach(type => drop.addEventListener(type, event => {
+  event.preventDefault(); drop.classList.remove('over');
+}));
+drop.addEventListener('drop', event => addFiles(event.dataTransfer.files));
+// A photo dropped outside the box should not make the browser navigate away.
+window.addEventListener('dragover', event => event.preventDefault());
+window.addEventListener('drop', event => event.preventDefault());
+</script>
+</body>
+</html>

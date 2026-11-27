@@ -3,7 +3,7 @@ from pathlib import Path
 
 import cv2
 
-from .ocr import is_valid_plate, parse_plate, read_plate
+from .ocr import is_valid_plate, load_image, parse_plate, read_plate
 
 EXAMPLES = Path(__file__).resolve().parents[2] / 'examples'
 
@@ -47,7 +47,10 @@ def main():
         if args.command == 'selfcheck':
             selfcheck()
         elif args.command == 'read':
-            print(read_plate(args.source))
+            # Same YOLO path as the HTTP API; the legacy reader covers plate-only images YOLO may skip.
+            from .pipeline import read_detected_plates
+            plates = [item['plate'] for item in read_detected_plates(load_image(args.source)) if item['plate']]
+            print('\n'.join(plates) if plates else read_plate(args.source))
         elif args.command == 'train':
             from .dataset import load_dataset
             from .models import Model

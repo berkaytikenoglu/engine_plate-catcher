@@ -1,6 +1,9 @@
 services:
   plaka:
     build: .
+    environment:
+      # Phatsa engine key; empty leaves /v1/* open, so set it before exposing the service.
+      PHATSA_ENGINE_KEY: ${PHATSA_ENGINE_KEY:-}
     ports:
       - "127.0.0.1:${PLAKA_PORT:-8001}:8000"
     healthcheck:

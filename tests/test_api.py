@@ -95,3 +95,31 @@ def test_split_words_and_edge_padding(monkeypatch):
     assert body['plates'][1]['crop_bbox'] == [100, 60, 200, 100]
     for item in body['plates']:
         assert_crop(item, source)
+
+
+def test_health_reports_missing_model(monkeypatch):
+    monkeypatch.setenv('PLAKA_DETECTOR_MODEL', '/nonexistent/model.onnx')
+    assert client.get('/health').status_code == 503
+
+
+def test_pixel_limit():
+    ok, data = cv2.imencode('.png', np.zeros((8000, 8000, 3), dtype=np.uint8))
+    assert ok and len(data) < api.MAX_FILE_BYTES
+    response = client.post('/read', files={'file': ('huge.png', data.tobytes(), 'image/png')})
+    assert response.status_code == 413
+
+
+def test_busy_server(monkeypatch):
+    monkeypatch.setattr(api, 'LOCK_TIMEOUT', .01)
+    with api.ocr_lock:
+        with (ROOT / 'araba.jpg').open('rb') as image:
+            response = client.post('/read', files={'file': ('araba.jpg', image, 'image/jpeg')})
+    assert response.status_code == 503
+    assert response.headers['Retry-After'] == '5'
+
+
+def test_panel_page():
+    response = client.get('/')
+    assert response.status_code == 200
+    assert 'text/html' in response.headers['content-type']
+    assert "fetch('/read'" in response.text

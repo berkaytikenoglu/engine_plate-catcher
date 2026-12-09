@@ -446,10 +446,10 @@ Master motoru Ops → Sunucular'daki hazır sunuculardan boş belleği en çok o
 4. Yayın:
 
 ```bash
-npx -y phatsa@latest login
+npx -y phatsa@latest ops login          # Phatsa'nın kendi motoru: Ops oturumu (yönetici)
 npx -y phatsa@latest engine check engine.json --publish
 npx -y phatsa@latest engine test engine.json phatsa-test.zip --image plaka-tr:dev   # yerelde Phatsa gibi çalıştırır
-npx -y phatsa@latest engine publish engine.json --zip plate.read=phatsa-test.zip --wait
+npx -y phatsa@latest engine publish engine.json --zip plate.read=phatsa-test.zip --wait --ops
 ```
 
 Ops'ta doğrulama raporunu inceleyip onaylayınca motor projelere açılır. Lisans AGPL olduğundan `source_url`

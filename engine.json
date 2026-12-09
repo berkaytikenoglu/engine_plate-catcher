@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "license": "AGPL-3.0-only AND Apache-2.0",
   "source_url": "https://github.com/berkaytikenoglu/engine_plate-catcher",
-  "image": "ghcr.io/berkaytikenoglu/plaka-tr@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image": "ghcr.io/berkaytikenoglu/plaka-tr@sha256:f60d8ac54caa316ff1a5bfb8e14178f217dac40718184b9eb741cdd9ad5035cd",
   "port": 8000,
   "resources": {
     "cpu": 1,

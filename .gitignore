@@ -11,3 +11,6 @@ evaluation/*/images/
 /sonuc.json
 /deneme/
 /phatsa-test.zip
+
+# Gizli anahtarlar (PHATSA_ENGINE_KEY, PHATSA_WORKER_TOKEN)
+.env

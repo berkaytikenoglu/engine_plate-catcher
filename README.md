@@ -432,3 +432,25 @@ Kaynaklar: [RapidOCR](https://github.com/RapidAI/RapidOCR),
 [YOLO ONNX export](https://docs.ultralytics.com/modes/export/),
 [CRNN makalesi](https://arxiv.org/abs/1507.05717),
 [Docker build cache](https://docs.docker.com/build/cache/optimize/).
+
+## Phatsa'da yayın (Ops sunucusunda barındırma)
+
+`engine.json` yayın tanımıdır; `phatsa-engine.json` ise kendi makinede işçiyle çalıştırma içindir.
+Master motoru Ops → Sunucular'daki hazır sunuculardan boş belleği en çok olana kurar.
+
+1. `git tag v0.1.0 && git push --tags`: `image` iş akışı linux/amd64 imajı `ghcr.io/<hesap>/plaka-tr` olarak gönderir.
+   GitHub → Packages'ta paketi **Public** yapın (Phatsa imajı anahtarsız indirir).
+2. İş akışı özetindeki digest'i `engine.json` → `image` alanına yazın (`…/plaka-tr@sha256:…`).
+3. Test verisi: `deneme/` klasörüne eğitimde kullanılmamış en az 10 gerçek fotoğraf + `labels.json`, sonra
+   `python scripts/phatsa_test_zip.py` → `phatsa-test.zip`.
+4. Yayın:
+
+```bash
+npx -y phatsa@latest login
+npx -y phatsa@latest engine check engine.json --publish
+npx -y phatsa@latest engine test engine.json phatsa-test.zip --image plaka-tr:dev   # yerelde Phatsa gibi çalıştırır
+npx -y phatsa@latest engine publish engine.json --zip plate.read=phatsa-test.zip --wait
+```
+
+Ops'ta doğrulama raporunu inceleyip onaylayınca motor projelere açılır. Lisans AGPL olduğundan `source_url`
+(bu depo) herkese açık olmalı. Her yayında `version` artmalı.

@@ -8,8 +8,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2
 
 COPY pyproject.toml ./
 # Keep dependency installation independent of source code and model changes.
-RUN python -c "import tomllib; from pathlib import Path; config = tomllib.loads(Path('pyproject.toml').read_text()); Path('/tmp/plaka-requirements.txt').write_text('\n'.join(config['project']['dependencies'] + config['build-system']['requires'] + ['wheel']))" \
-    && python -m pip install --no-cache-dir --prefer-binary -r /tmp/plaka-requirements.txt \
+# The pip cache mount keeps downloaded wheels between builds (also interrupted ones), so a rebuild after a
+# dependency change or a cancelled build does not download everything again. It is not part of the image.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -c "import tomllib; from pathlib import Path; config = tomllib.loads(Path('pyproject.toml').read_text()); Path('/tmp/plaka-requirements.txt').write_text('\n'.join(config['project']['dependencies'] + config['build-system']['requires'] + ['wheel']))" \
+    && python -m pip install --prefer-binary --timeout 120 --retries 10 -r /tmp/plaka-requirements.txt \
     && rm /tmp/plaka-requirements.txt
 
 RUN useradd --create-home appuser

@@ -12,3 +12,26 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+
+  # Phatsa işçisi: işleri Phatsa panelinden çeker, plaka motoruna verir, sonucu gönderir (port açmak gerekmez).
+  # Panel → Motorlar → motor → "Anahtar oluştur"; değerleri .env'ye yazın (.env.example), sonra:
+  #   docker compose --profile phatsa up -d
+  phatsa-worker:
+    image: node:20-alpine
+    profiles: ["phatsa"]
+    command: ["npx", "-y", "phatsa@latest", "engine", "worker"]
+    restart: unless-stopped
+    environment:
+      PHATSA_PANEL_URL: ${PHATSA_PANEL_URL:-}
+      PHATSA_ENGINE: ${PHATSA_ENGINE:-plaka-tr}
+      PHATSA_WORKER_TOKEN: ${PHATSA_WORKER_TOKEN:-}
+      PHATSA_ENGINE_URL: http://plaka:8000
+      PHATSA_ENGINE_KEY: ${PHATSA_ENGINE_KEY:-}
+    volumes:
+      - phatsa-npm-cache:/root/.npm
+    depends_on:
+      plaka:
+        condition: service_healthy
+
+volumes:
+  phatsa-npm-cache:

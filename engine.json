@@ -1,0 +1,45 @@
+{
+  "$schema": "https://phatsa.com/engine.schema.json",
+  "id": "plaka-tr",
+  "name": "Plaka Okuyucu (TR)",
+  "description": "Türk araç plakalarını bulur ve okur (CPU, YOLO11n + PP-OCRv4).",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only AND Apache-2.0",
+  "source_url": "https://github.com/berkaytikenoglu/engine_plate-catcher",
+  "image": "ghcr.io/berkaytikenoglu/plaka-tr@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "port": 8000,
+  "resources": {
+    "cpu": 1,
+    "memory_mb": 512,
+    "concurrency": 2
+  },
+  "tasks": [
+    {
+      "id": "plate.read",
+      "title": "Plaka oku",
+      "input": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    }
+  ],
+  "card": {
+    "version": "0.1.0",
+    "description": "Türk araç plakalarını bulur (YOLO11n) ve okur (PP-OCRv4), CPU üzerinde. Yalnız Türk plaka biçimi (il kodu 01–81) döner; bulunup okunamayan adaylar listelenmez. Metrikler: tespit, keremberke/license-plate-object-detection test bölümünden 50 görsel / 52 plaka (IoU 0,50); okuma, hazır kırpılmış 100 sentetik plaka. Gerçek fotoğraflarda uçtan uca doğruluk ölçülmedi.",
+    "training": {
+      "samples": null,
+      "source": "Bu motorda eğitim yapılmadı. Hazır ağırlıklar: morsetechlab/yolov11-license-plate-detection (AGPL-3.0) ve RapidOCR PP-OCRv4.",
+      "date": null
+    },
+    "split": null,
+    "test_separate_from_training": false,
+    "metrics": {
+      "detection_precision": 0.9412,
+      "detection_recall": 0.9231,
+      "detection_ap50": 0.9384,
+      "synthetic_crop_plate_accuracy": 0.96,
+      "synthetic_crop_cer": 0.04
+    }
+  }
+}

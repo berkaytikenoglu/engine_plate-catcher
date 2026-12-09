@@ -56,7 +56,8 @@ def test_zip_keeps_multiple_and_unreadable_detections(monkeypatch):
             return [{'bbox': [1, 1, 30, 20], 'detection_confidence': .9},
                     {'bbox': [40, 1, 75, 20], 'detection_confidence': .8}]
     monkeypatch.setattr(pipeline, 'get_detector', lambda path: Detector())
-    texts = iter(['34ABC123', '???'])
+    # The first plate is read at once; the second stays unreadable through every attempt
+    texts = iter(['34ABC123'] + ['???'] * 10)
     monkeypatch.setattr(pipeline, '_engine', lambda: lambda *args, **kwargs: ([[next(texts), .9]], [0]))
     ok, encoded = cv2.imencode('.png', np.zeros((40, 80, 3), dtype=np.uint8))
     assert ok

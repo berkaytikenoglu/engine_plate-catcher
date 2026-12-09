@@ -4,24 +4,26 @@ from functools import lru_cache
 import cv2
 import numpy as np
 
-PLATE_PATTERN = re.compile(r'(?<![A-Z0-9])(\d{2})([A-Z]{1,3})(\d{2,4})(?![A-Z0-9])')
-FULL_PATTERN = re.compile(r'([0-9]{2}) ([A-Z]{1,3}) ([0-9]{2,4})')
+# A letter may precede the plate: the OCR reads the blue TR band as junk letters (e.g. "L06AGF353").
+PLATE_PATTERN = re.compile(r'(?<!\d)(\d{2})([A-Z]{1,3})(\d{2,5})(?![A-Z0-9])')
+FULL_PATTERN = re.compile(r'([0-9]{2}) ([A-Z]{1,3}) ([0-9]{2,5})')
 
 
 def is_valid_plate(text):
     match = FULL_PATTERN.fullmatch(text or '')
-    return bool(match) and 1 <= int(match.group(1)) <= 81
+    # Five digits only with a single letter (e.g. 34 A 55164)
+    return bool(match) and 1 <= int(match.group(1)) <= 81 and (len(match.group(3)) <= 4 or len(match.group(2)) == 1)
 
 
 def parse_plate(text):
     compact = re.sub(r'[^A-Z0-9]', '', (text or '').upper())
     if compact.startswith('TR'):
         compact = compact[2:]
-    match = PLATE_PATTERN.search(compact)
-    if not match:
-        return None
-    plate = f'{match.group(1)} {match.group(2)} {match.group(3)}'
-    return plate if is_valid_plate(plate) else None
+    for match in PLATE_PATTERN.finditer(compact):
+        plate = f'{match.group(1)} {match.group(2)} {match.group(3)}'
+        if is_valid_plate(plate):
+            return plate
+    return None
 
 
 @lru_cache(maxsize=1)
